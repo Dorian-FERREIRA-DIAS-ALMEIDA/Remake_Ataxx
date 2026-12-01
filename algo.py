@@ -1,11 +1,31 @@
+import os
+
 class algorithmes:
-    def __init__(self,length):
-        self.__length = length
+    def __init__(self):
+        self.__length = 0
+        self.__board = []
+        self.__folder_config= "C:/Users/doria/PycharmProjects/Remake_Ataxx/config"
+        self.__list_config = [f for f in os.listdir(self.__folder_config)]
         self.__empty_square = 0
-        self.__board = [[self.__empty_square for i in range(self.__length)] for j in range(self.__length)]
         self.__pion_j1 = 1
         self.__pion_j2 = 2
         self.__filled_square = 3
+        print(self.__list_config)
+
+    def select_config(self,name_config):
+        for name in self.__list_config:
+            if name == name_config:
+                for line in :
+                    for i in line:
+                        self.__length = len(line)
+                        if i==3:
+                            self.__board[line][i] = self.__filled_square
+                        elif i==1:
+                            self.__board[line][i] = self.__pion_j1
+                        elif i==2:
+                            self.__board[line][i] = self.__pion_j2
+                        else:
+                            self.__board[line][i] = self.__empty_square
 
     def init_game(self):
         self.__board[0][0] = self.__pion_j1
@@ -37,8 +57,10 @@ class algorithmes:
             self.__board[next_square[0]][next_square[1]] = self.__pion_j2
         self.next2eachother(next_square)
 
+    def move_far(self,previous_square,next_square,j):
+        self.__board[next_square[0]][next_square[1]],self.__board[previous_square[0]][previous_square[1]] = self.__board[previous_square[0]][previous_square[1]],self.__board[next_square[0]][next_square[1]]
+        self.next2eachother(next_square)
 
-a = algorithmes(7)
-algorithmes.init_game(a)
-algorithmes.move_close(a,[0,1],2)
+a=algorithmes()
+a.select_config("config1.txt")
 

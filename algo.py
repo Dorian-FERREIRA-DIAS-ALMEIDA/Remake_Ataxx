@@ -51,5 +51,13 @@ class algorithmes:
         self.__board[next_square[0]][next_square[1]],self.__board[previous_square[0]][previous_square[1]] = self.__board[previous_square[0]][previous_square[1]],self.__board[next_square[0]][next_square[1]]
         self.next2eachother(next_square)
 
+    def end_game(self):
+        for i in self.__board:
+            if self.__board[i] == self.__pion_j1 or self.__board[i] == self.__pion_j2:
+                if not self.possible(self.__board[i])==[]:
+                    return True
+        return False
+
+
 a=algorithmes()
 

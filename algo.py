@@ -23,12 +23,6 @@ class algorithmes:
                             temp_list.append(int(content[character]))
                         self.__board.append(temp_list)
 
-    def init_game(self):
-        self.__board[0][0] = self.__pion_j1
-        self.__board[0][-1] = self.__pion_j2
-        self.__board[-1][0] = self.__pion_j2
-        self.__board[-1][-1] = self.__pion_j1
-
     def possible(self, selected_square):
         list_possible = []
         for i in [[selected_square[0]-1,selected_square[1]-1],[selected_square[0]-1,selected_square[1]],[selected_square[0]-1,selected_square[1]+1],[selected_square[0],selected_square[1]-1],[selected_square[0],selected_square[1]+1],[selected_square[0]+1,selected_square[1]-1],[selected_square[0]+1,selected_square[1]],[selected_square[0]+1,selected_square[1]+1]]:

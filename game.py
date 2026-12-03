@@ -61,7 +61,8 @@ class Jeu:
             bg="#151C2D",
             fg="#55DDFF",
             width=15,
-            height=2
+            height=2,
+        command = self.afficher_parametres
         )
 
         bouton_regles = tk.Button(
@@ -71,7 +72,8 @@ class Jeu:
             bg="#151C2D",
             fg="#55DDFF",
             width=15,
-            height=2
+            height=2,
+            command=self.afficher_regles
         )
 
         bouton_quitter = tk.Button(
@@ -164,10 +166,126 @@ class Jeu:
             font=("Terminal", 15, "bold"),
             bg="#151C2D",
             fg="#FF902E",
-            command=self.retour_menu
+            command=lambda: self.retour_menu(self.__ecran_jeu)
         )
 
         bouton_retour.pack(side="bottom", pady=20)
+
+    def afficher_parametres(self):
+        self.__menu.pack_forget()
+
+        self.__ecran_parametres = tk.Frame(
+            self.__fenetre,
+            bg="#090B16"
+        )
+
+        self.__ecran_parametres.pack(fill="both", expand=True)
+
+        titre = tk.Label(
+            self.__ecran_parametres,
+            text="PARAMÈTRES",
+            font=("Courier New", 40, "bold"),
+            fg="#55DDFF",
+            bg="#090B16"
+        )
+
+        titre.pack(pady=30)
+
+        taille = tk.Scale(
+            self.__ecran_parametres,
+            from_=30,
+            to=80,
+            orient="horizontal",
+            variable=self.__taille_case,
+            label="TAILLE DES CASES",
+            font=("Courier New", 15),
+            length=400,
+            bg="#090B16",
+            fg="#55DDFF"
+        )
+
+        taille.pack(pady=30)
+
+        bouton_retour = tk.Button(
+            self.__ecran_parametres,
+            text="RETOUR",
+            font=("Courier New", 15, "bold"),
+            bg="#151C2D",
+            fg="#FF902E",
+            command=lambda: self.retour_menu(self.__ecran_parametres)
+        )
+
+        bouton_retour.pack(side="bottom", pady=20)
+
+    def afficher_regles(self):
+            self.__menu.pack_forget()
+
+            self.__ecran_regles = tk.Frame(
+                self.__fenetre,
+                bg="#090B16"
+            )
+
+            self.__ecran_regles.pack(fill="both", expand=True)
+
+            titre = tk.Label(
+                self.__ecran_regles,
+                text="RÈGLES DU JEU",
+                font=("Courier New", 40, "bold"),
+                fg="#55DDFF",
+                bg="#090B16"
+            )
+
+            titre.pack(pady=30)
+
+            texte = """OBJECTIF
+    Posséder le plus de pions en fin de partie.
+    Chaque joueur commence avec deux pions dans les coins opposés.
+
+    DUPLICATION
+    Un déplacement d'une case vers une case vide
+    permet de dupliquer son pion.
+
+    DÉPLACEMENT
+    Un déplacement de deux cases libère la case de départ.
+    Il est possible de sauter par-dessus un pion ou un obstacle.
+
+    CAPTURE
+    Tous les pions adverses adjacents à la case d'arrivée
+    sont convertis, y compris en diagonale.
+
+    TOURS DE JEU
+    Les joueurs jouent chacun leur tour.
+    Un joueur possédant encore des pions passe son tour
+    uniquement si aucun déplacement n'est possible.
+
+    FIN DE PARTIE
+    La partie se termine si les deux joueurs sont bloqués
+    ou si un joueur ne possède plus de pions.
+    Le joueur ayant le plus de pions remporte la partie.
+    En cas d'égalité, il y a match nul."""
+
+            regles = tk.Label(
+                self.__ecran_regles,
+                text=texte,
+                font=("Courier New", 12),
+                fg="white",
+                bg="#090B16",
+                justify="left",
+                wraplength=850
+            )
+
+            regles.pack(pady=10)
+
+            bouton_retour = tk.Button(
+                self.__ecran_regles,
+                text="RETOUR",
+                font=("Courier New", 15, "bold"),
+                bg="#151C2D",
+                fg="#FF902E",
+                command=lambda: self.retour_menu(self.__ecran_regles)
+            )
+
+            bouton_retour.pack(side="bottom", pady=20)
 
     def choisir_configuration(self, event):
         configuration = self.__configuration.get()
@@ -232,8 +350,8 @@ class Jeu:
                         outline=""
                     )
 
-    def retour_menu(self):
-        self.__ecran_jeu.destroy()
+    def retour_menu(self, ecran):
+        ecran.destroy()
         self.__menu.pack(fill="both", expand=True)
 
 

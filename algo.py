@@ -4,28 +4,24 @@ class algorithmes:
     def __init__(self):
         self.__length = 0
         self.__board = []
-        self.__folder_config= "C:/Users/doria/PycharmProjects/Remake_Ataxx/config"
+        self.__folder_config= "config"
         self.__list_config = [f for f in os.listdir(self.__folder_config)]
         self.__empty_square = 0
         self.__pion_j1 = 1
         self.__pion_j2 = 2
         self.__filled_square = 3
-        print(self.__list_config)
 
-    def select_config(self,name_config):
-        for name in self.__list_config:
+    def select_config(self, name_config):
+        for i, name in enumerate(self.__list_config):
             if name == name_config:
-                for line in :
-                    for i in line:
-                        self.__length = len(line)
-                        if i==3:
-                            self.__board[line][i] = self.__filled_square
-                        elif i==1:
-                            self.__board[line][i] = self.__pion_j1
-                        elif i==2:
-                            self.__board[line][i] = self.__pion_j2
-                        else:
-                            self.__board[line][i] = self.__empty_square
+                with open("config/"+name,"r") as f:
+                    self.__length = len(f.readline())-1
+                    content= f.read().replace("\n", "")
+                    for j in range(-1,self.__length-1):
+                        temp_list = []
+                        for character in range(j*self.__length,(j+1)*self.__length):
+                            temp_list.append(int(content[character]))
+                        self.__board.append(temp_list)
 
     def init_game(self):
         self.__board[0][0] = self.__pion_j1

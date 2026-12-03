@@ -58,5 +58,4 @@ class algorithmes:
         self.next2eachother(next_square)
 
 a=algorithmes()
-a.select_config("config1.txt")
 

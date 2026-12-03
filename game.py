@@ -262,7 +262,7 @@ class Jeu:
     La partie se termine si les deux joueurs sont bloqués
     ou si un joueur ne possède plus de pions.
     Le joueur ayant le plus de pions remporte la partie.
-    En cas d'égalité, il y a match nul."""
+    En cas d'égalité, il y a match nul ."""
 
             regles = tk.Label(
                 self.__ecran_regles,

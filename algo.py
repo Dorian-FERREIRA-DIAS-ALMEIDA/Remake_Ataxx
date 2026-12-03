@@ -33,10 +33,10 @@ class algorithmes:
     def next2eachother(self, selected_square):
         for i in [[selected_square[0]-1,selected_square[1]-1],[selected_square[0]-1,selected_square[1]],[selected_square[0]-1,selected_square[1]+1],[selected_square[0],selected_square[1]-1],[selected_square[0],selected_square[1]+1],[selected_square[0]+1,selected_square[1]-1],[selected_square[0]+1,selected_square[1]],[selected_square[0]+1,selected_square[1]+1]]:
             if 0<=i[0]<=self.__length-1 and 0<=i[1]<=self.__length-1:
-                if self.__board[i[0]][i[1]] == self.__pion_j1 and selected_square==self.__pion_j2:
+                if self.__board[i[0]][i[1]] == self.__pion_j1 and self.__board[selected_square[0]][selected_square[1]] == self.__pion_j2:
                     self.__board[i[0]][i[1]] = self.__pion_j2
                     return self.next2eachother([i[0],i[1]])
-                elif self.__board[i[0]][i[1]] == self.__pion_j2 and selected_square==self.__pion_j1:
+                elif self.__board[i[0]][i[1]] == self.__pion_j2 and self.__board[selected_square[0]][selected_square[1]] == self.__pion_j1:
                     self.__board[i[0]][i[1]] = self.__pion_j1
                     return self.next2eachother([i[0],i[1]])
 
@@ -52,12 +52,20 @@ class algorithmes:
         self.next2eachother(next_square)
 
     def end_game(self):
-        for i in self.__board:
-            if self.__board[i] == self.__pion_j1 or self.__board[i] == self.__pion_j2:
-                if not self.possible(self.__board[i])==[]:
-                    return True
+        for i in range(self.__length):
+            for j in range(self.__length):
+                if self.__board[i][j] == self.__pion_j1 or self.__board[i][j] == self.__pion_j2:
+                    if self.possible([i,j])==[]:
+                        return True
         return False
+
+    def print_board(self):
+        print(self.__board)
 
 
 a=algorithmes()
-
+a.select_config("config9.txt")
+a.print_board()
+a.next2eachother([6,0])
+a.print_board()
+a.end_game()

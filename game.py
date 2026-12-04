@@ -149,8 +149,6 @@ class Jeu:
 
         score1.grid(row=1, column=0)
 
-
-
         joueur2 = tk.Label(
             scores,
             text="JOUEUR 2",
@@ -170,6 +168,7 @@ class Jeu:
         )
 
         score2.grid(row=1, column=1)
+
         choix = ttk.Combobox(
             self.__ecran_jeu,
             values=configurations,
@@ -177,6 +176,13 @@ class Jeu:
             state="readonly",
             font=("Terminal", 15),
             width=20
+        )
+
+        choix.pack(pady=15)
+
+        choix.bind(
+            "<<ComboboxSelected>>",
+            self.choisir_configuration
         )
 
         self.__indicateur = tk.Label(
@@ -189,23 +195,6 @@ class Jeu:
 
         self.__indicateur.pack(pady=5)
 
-        choix.pack(pady=15)
-
-        choix.bind("<<ComboboxSelected>>", self.choisir_configuration)
-
-        self.__canvas = tk.Canvas(
-            self.__ecran_jeu,
-            width=7 * self.__taille_case.get(),
-            height=7 * self.__taille_case.get(),
-            bg="#151C2D",
-            highlightthickness=0
-        )
-
-        self.__canvas.pack(pady=20)
-        self.__canvas.bind("<Button-1>", self.clic_plateau)
-
-        self.choisir_configuration()
-
         bouton_retour = tk.Button(
             self.__ecran_jeu,
             text="RETOUR",
@@ -216,6 +205,54 @@ class Jeu:
         )
 
         bouton_retour.pack(side="bottom", pady=20)
+
+        zone_plateau = tk.Frame(
+            self.__ecran_jeu,
+            bg="#090B16"
+        )
+
+        zone_plateau.pack(
+            fill="both",
+            expand=True,
+            padx=20,
+            pady=10
+        )
+
+        self.__canvas = tk.Canvas(
+            zone_plateau,
+            bg="#151C2D",
+            highlightthickness=0
+        )
+
+        # Scrollbar
+        scrollbar_y = tk.Scrollbar(
+            zone_plateau,
+            orient="vertical",
+            command=self.__canvas.yview
+        )
+
+        scrollbar_x = tk.Scrollbar(
+            zone_plateau,
+            orient="horizontal",
+            command=self.__canvas.xview
+        )
+
+        self.__canvas.configure(
+            yscrollcommand=scrollbar_y.set,
+            xscrollcommand=scrollbar_x.set
+        )
+
+        self.__canvas.grid(row=0, column=0, sticky="nsew")
+
+        scrollbar_y.grid(row=0, column=1, sticky="ns")
+        scrollbar_x.grid(row=1, column=0, sticky="ew")
+
+        zone_plateau.grid_rowconfigure(0, weight=1)
+        zone_plateau.grid_columnconfigure(0, weight=1)
+
+        self.__canvas.bind("<Button-1>", self.clic_plateau)
+
+        self.choisir_configuration()
 
     def afficher_parametres(self):
         self.__menu.pack_forget()
@@ -394,8 +431,12 @@ class Jeu:
         self.__canvas.delete("all")
 
         self.__canvas.configure(
-            width=dimension * taille,
-            height=dimension * taille
+            scrollregion=(
+                0,
+                0,
+                dimension * taille,
+                dimension * taille
+            )
         )
 
         for ligne in range(dimension):
@@ -404,11 +445,14 @@ class Jeu:
                 y = ligne * taille
 
                 self.__canvas.create_rectangle(
-                    x, y,
-                    x + taille, y + taille,
+                    x,
+                    y,
+                    x + taille,
+                    y + taille,
                     fill="#151C2D",
                     outline="#34405C"
                 )
+
                 case = plateau[ligne][colonne]
                 marge = taille * 0.15
 
@@ -421,6 +465,7 @@ class Jeu:
                         fill="#FF902E",
                         outline=""
                     )
+
                 elif case == 2:
                     self.__canvas.create_oval(
                         x + marge,
@@ -440,6 +485,7 @@ class Jeu:
                         fill="#596176",
                         outline=""
                     )
+
         if self.__selection is not None:
             ligne = self.__selection[0]
             colonne = self.__selection[1]
@@ -487,8 +533,8 @@ class Jeu:
     def clic_plateau(self, event):
         taille = self.__taille_case.get()
 
-        colonne = event.x // taille
-        ligne = event.y // taille
+        colonne = int(self.__canvas.canvasx(event.x) // taille)
+        ligne = int(self.__canvas.canvasy(event.y) // taille)
 
         case = [ligne, colonne]
 
